@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choose a design — Family China Trip 家庭中国之旅</title>
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme:light)">
+<style>
+:root{ --bg:#0e1116; --card:#171b22; --line:#252a33; --ink:#f3f5f8; --muted:#9aa2ae; --accent:#6b8bff;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;}
+@media (prefers-color-scheme:light){ :root{ --bg:#f4f5f7; --card:#fff; --line:#e6e8ec; --ink:#12151a; --muted:#6b7280; --accent:#2f5cff; } }
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  min-height:100vh;padding:56px 22px 60px;letter-spacing:-.01em}
+.zh{color:var(--muted)}
+.head{max-width:840px;margin:0 auto 40px;text-align:center}
+.head .eye{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.head h1{font-size:clamp(30px,6vw,44px);font-weight:680;letter-spacing:-.03em;margin:14px 0 0}
+.head p{color:var(--muted);font-size:16px;margin:14px auto 0;max-width:520px;line-height:1.55}
+.grid{max-width:940px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:760px){ .grid{grid-template-columns:1fr;max-width:420px} }
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.thumb{height:150px;position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden}
+.thumb .tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.28);
+  color:#fff;padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.tA{background:linear-gradient(135deg,#f6f0e4 0%,#e9c9a6 55%,#b1462c 100%)}
+.tA .mock{position:absolute;inset:0;padding:18px 16px;font-family:Georgia,"Songti SC",serif}
+.tA .m-t{font-size:26px;font-weight:700;color:#2b2722;font-style:italic;line-height:1}
+.tA .m-r{height:2px;background:#2b2722;margin:8px 0;width:60%}
+.tA .m-l{height:6px;background:rgba(43,39,34,.35);border-radius:3px;margin:6px 0;width:80%}
+.tB{background:linear-gradient(160deg,#e9edf4,#cdd6e6)}
+.tB .mock{position:absolute;inset:0;padding:16px}
+.tB .m-c{background:#fff;border-radius:12px;height:30px;margin:7px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);
+  display:flex;align-items:center;gap:8px;padding:0 10px}
+.tB .m-d{width:20px;height:20px;border-radius:6px}
+.tB .m-b{flex:1;height:7px;border-radius:4px;background:#e6e9ef}
+.tC{background:#fff;position:relative}
+.tC .mock{position:absolute;inset:0;padding:16px}
+.tC .m-line{height:1px;background:#e7eaf0;margin:0 0 12px}
+.tC .m-row{display:flex;align-items:center;gap:8px;margin:9px 0}
+.tC .m-dot{width:8px;height:8px;border-radius:50%;border:2px solid #2f5cff;background:#fff}
+.tC .m-bar{height:6px;border-radius:3px;background:#eef1f5}
+.tC .m-pin{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#2f5cff 40%,transparent 42%),#eaefff}
+.body{padding:16px 18px 20px}
+.body h2{font-size:18px;font-weight:650;margin:0}
+.body .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.body p{font-size:13.5px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.body .open{margin-top:14px;font-size:13px;font-weight:650;color:var(--accent);display:inline-flex;align-items:center;gap:5px}
+.foot{max-width:840px;margin:38px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.foot code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+</style>
+<div class="head">
+  <div class="eye">Jul 26 – Aug 6, 2026 · Guangzhou · Shanghai · Beijing</div>
+  <h1>Family China Trip <span class="zh">家庭中国之旅</span></h1>
+  <p>Three design directions — same itinerary, three looks. Tap any one to explore the full trip, then tell me which you like best.</p>
+</div>
+<div class="grid">
+  <a class="card" href="design-a-editorial.html"><div class="thumb tA"><div class="mock"><div class="m-t">Shanghai</div><div class="m-r"></div><div class="m-l"></div><div class="m-l" style="width:65%"></div></div><span class="tag">Style A</span></div><div class="body"><h2>Warm Editorial</h2><div class="sub">Travel-magazine · 手册风</div><p>Serif headlines, warm paper, photo-forward. Each stop opens as a full magazine article.</p><span class="open">Open design →</span></div></a>
+  <a class="card" href="design-b-ios-cards.html"><div class="thumb tB"><div class="mock"><div class="m-c"><span class="m-d" style="background:#ff9500"></span><span class="m-b"></span></div><div class="m-c"><span class="m-d" style="background:#34c759"></span><span class="m-b"></span></div><div class="m-c"><span class="m-d" style="background:#0a84ff"></span><span class="m-b"></span></div></div><span class="tag">Style B</span></div><div class="body"><h2>iOS Cards</h2><div class="sub">Apple-native · 原生质感</div><p>Grouped cards, blur header, dark mode, bottom-sheet drill-in. Feels like a native iPhone app.</p><span class="open">Open design →</span></div></a>
+  <a class="card" href="design-c-minimal-map.html"><div class="thumb tC"><div class="mock"><span class="m-pin"></span><div class="m-line"></div><div class="m-row"><span class="m-dot"></span><span class="m-bar" style="width:60%"></span></div><div class="m-row"><span class="m-dot" style="border-color:#e5602a"></span><span class="m-bar" style="width:74%"></span></div><div class="m-row"><span class="m-dot" style="border-color:#0e9f6e"></span><span class="m-bar" style="width:52%"></span></div></div><span class="tag">Style C</span></div><div class="body"><h2>Minimal Map</h2><div class="sub">Timeline-forward · 极简地图</div><p>Clean monochrome timeline with a cobalt accent and a mini-map of what is nearby each stop.</p><span class="open">Open design →</span></div></a>
+</div>
+<div class="foot">
+  Every design has: day-by-day timeline · <b>EN / 中文</b> toggle · booking badges · linked addresses · nearby sights &amp; food · must-eat lists.<br>
+  All files work offline — just open <code>index.html</code> in any browser or on your iPhone.
+</div>
+</body>
+</html>

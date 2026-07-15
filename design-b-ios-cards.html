@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design B · iOS Cards — Family China Trip</title>
+<meta name="theme-color" content="#f8f8fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme:dark)">
+<style>
+:root{
+  --bg:#f2f2f7; --group:#efeff4; --card:#fff; --card2:#fff;
+  --text:#000; --text2:#3c3c43; --sec:#8a8a8e; --sep:rgba(60,60,67,.20);
+  --tint:#0a84ff; --book:#ff9500;
+  --act:#5e5ce6; --meal:#ff9500; --sight:#34c759; --transit:#0a84ff;
+  --hdr:rgba(248,248,250,.82);
+  --radius:16px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#000; --group:#0d0d0f; --card:#1c1c1e; --card2:#2c2c2e;
+    --text:#fff; --text2:#ebebf0; --sec:#98989f; --sep:rgba(84,84,88,.55);
+    --hdr:rgba(20,20,22,.8); }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom)}
+.zh{color:var(--sec);font-weight:400}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--tint);text-decoration:none}
+.ic{width:1em;height:1em;vertical-align:-0.13em}
+
+/* ---- header ---- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--hdr);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--sep)}
+.tb-inner{max-width:720px;margin:0 auto;padding:10px 16px 8px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.tb-title{flex:1 1 auto;min-width:0}
+.tb-title h1{font-size:19px;font-weight:700;letter-spacing:-.3px;margin:0;line-height:1.2}
+.tb-title p{margin:2px 0 0;font-size:13px;color:var(--sec)}
+.lang-seg{flex:0 0 auto;align-self:flex-start}
+.city-seg-wrap{max-width:720px;margin:0 auto;padding:0 16px 10px}
+
+/* ---- segmented control ---- */
+.seg{display:inline-flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px;gap:0}
+@media (prefers-color-scheme:dark){.seg{background:rgba(118,118,128,.28)}}
+.seg button{border:0;background:transparent;color:var(--text);font-size:13px;font-weight:600;
+  padding:5px 12px;border-radius:7px;transition:.15s;white-space:nowrap;min-height:30px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){.seg button.on{background:#636366}}
+.city-seg{display:flex;width:100%}
+.city-seg button{flex:1;min-width:0;font-size:15px;padding:7px 4px;line-height:1.15;min-height:44px}
+.city-seg .cs-date{display:block;font-size:11px;color:var(--sec);font-weight:500}
+.city-seg button.on .cs-date{color:var(--text2)}
+
+/* ---- layout ---- */
+main{max-width:720px;margin:0 auto;padding:8px 16px 60px}
+.grp-label{font-size:13px;font-weight:600;color:var(--sec);text-transform:uppercase;
+  letter-spacing:.4px;margin:26px 4px 8px}
+.grp-label:first-child{margin-top:14px}
+
+/* ---- hotel card ---- */
+.hotel{background:var(--card);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.hotel .h-ic{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0a84ff,#0060df);color:#fff;font-size:22px}
+.hotel .h-main{min-width:0}
+.hotel .h-name{font-size:17px;font-weight:600}
+.hotel .h-dates{font-size:13px;color:var(--sec);margin-top:1px}
+.hotel .addr{margin-top:6px}
+
+.addr{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--tint);
+  max-width:100%}
+.addr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addr .ic{font-size:15px;flex:none}
+
+/* ---- must-eat carousel ---- */
+.eat-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:2px 16px 4px;margin:0 -16px;-webkit-overflow-scrolling:touch}
+.eat-scroll::-webkit-scrollbar{display:none}
+.eat{flex:0 0 140px;scroll-snap-align:start;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.eat .eat-img{height:96px;display:grid;place-items:center;color:#fff;font-size:30px;
+  text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.eat .eat-b{padding:9px 11px 11px}
+.eat .eat-n{font-size:14px;font-weight:600;line-height:1.25}
+.eat .eat-note{font-size:12px;color:var(--sec);margin-top:2px}
+
+/* ---- day list ---- */
+.day-hd{display:flex;align-items:baseline;gap:8px;margin:26px 4px 8px}
+.day-hd .d-num{font-size:13px;font-weight:700;color:#fff;background:var(--tint);
+  border-radius:6px;padding:2px 7px;letter-spacing:.2px}
+.day-hd .d-title{font-size:15px;font-weight:600}
+.day-hd .d-title .zh{font-weight:400}
+.day-hd .d-date{font-size:13px;color:var(--sec);margin-left:auto}
+
+.list{background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;
+  color:var(--text);text-align:left;padding:11px 14px;min-height:60px;position:relative}
+.row + .row::before{content:"";position:absolute;left:62px;right:0;top:0;height:.5px;background:var(--sep)}
+.row:active{background:rgba(120,120,128,.10)}
+.row .time{flex:0 0 42px;font-size:13px;font-weight:600;color:var(--sec);
+  font-variant-numeric:tabular-nums;padding-top:1px}
+.row .rc-ic{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.row .rc-ic .ic{font-size:19px}
+.type-activity{background:var(--act)} .type-meal{background:var(--meal)}
+.type-sight{background:var(--sight)} .type-transit{background:var(--transit)}
+.row .r-main{flex:1;min-width:0}
+.row .r-name{display:block;font-size:16px;font-weight:500;line-height:1.25}
+.row .r-sub{display:block;font-size:13px;color:var(--sec);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .chev{flex:none;color:var(--sec);opacity:.5}
+.row .chev .ic{font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;
+  padding:2px 7px;border-radius:20px;vertical-align:middle}
+.pill.book{color:var(--book);background:rgba(255,149,0,.15)}
+.pill .ic{font-size:12px}
+.r-badges{margin-top:3px;display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---- detail sheet ---- */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;
+  transition:opacity .3s;z-index:40}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--group);
+  border-radius:14px 14px 0 0;max-width:720px;margin:0 auto;max-height:92vh;
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);
+  display:flex;flex-direction:column;box-shadow:0 -8px 40px rgba(0,0,0,.28)}
+.sheet.open{transform:translateY(0)}
+.grabber{flex:none;padding:8px 0 4px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.grabber::before{content:"";width:38px;height:5px;border-radius:3px;background:var(--sec);opacity:.5}
+.sheet-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:34px}
+.sheet-hero{height:180px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:16px;color:#fff;position:relative}
+.sheet-hero .h-type{font-size:13px;font-weight:600;opacity:.9;display:flex;align-items:center;gap:5px}
+.sheet-hero .h-big{position:absolute;top:14px;right:16px;font-size:60px;opacity:.32}
+.sheet-hero h2{margin:6px 0 0;font-size:26px;font-weight:700;letter-spacing:-.4px;
+  text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.sheet-hero h2 .zh{color:rgba(255,255,255,.82)}
+.sheet-body{padding:16px}
+.d-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.d-badges .pill{font-size:13px;padding:5px 11px}
+.pill.time{color:var(--text2);background:rgba(120,120,128,.16)}
+.pill.walk{color:var(--sight);background:rgba(52,199,89,.15)}
+.card-block{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card-block .cb-label{font-size:12px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.4px}
+.card-block p.desc{margin:8px 0 0;font-size:15px;color:var(--text2);line-height:1.5}
+.card-block .addr{margin-top:10px;font-size:15px}
+.near-title{font-size:13px;font-weight:600;color:var(--sec);text-transform:uppercase;
+  letter-spacing:.4px;margin:4px 4px 6px}
+.near-hint{font-size:13px;color:var(--sec);margin:0 4px 10px}
+.near{display:flex;gap:12px;align-items:center;padding:11px 14px;position:relative}
+.near + .near::before{content:"";position:absolute;left:58px;right:0;top:0;height:.5px;background:var(--sep)}
+.near .n-ic{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.near .n-ic .ic{font-size:17px}
+.near .n-main{flex:1;min-width:0}
+.near .n-name{display:block;font-size:15px;font-weight:500}
+.near .n-note{display:block;font-size:13px;color:var(--sec);margin-top:1px}
+.near .n-dist{flex:none;font-size:12px;font-weight:600;color:var(--sec);
+  background:rgba(120,120,128,.14);padding:3px 8px;border-radius:20px}
+.type-restaurant{background:var(--meal)}
+.sheet-foot{padding:4px 16px 20px}
+.close-btn{width:100%;border:0;background:var(--card);color:var(--tint);font-size:17px;font-weight:600;
+  padding:14px;border-radius:14px;min-height:50px}
+.close-btn:active{background:var(--card2)}
+
+@media (min-width:560px){ .eat{flex-basis:150px} }
+@media (prefers-reduced-motion:reduce){ .sheet,.backdrop{transition:none} }
+</style>
+<div id="app">
+  <header class="topbar">
+    <div class="tb-inner">
+      <div class="tb-title"><h1></h1><p></p></div>
+      <div class="seg lang-seg" id="lang-seg"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+    </div>
+    <div class="city-seg-wrap"><div class="seg city-seg" id="city-seg"></div></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grabber" id="grabber"></div>
+  <div id="sheet-body"></div>
+</section>
+<script>const TRIP={"title":{"en":"Family China Trip","zh":"家庭中国之旅"},"dates":{"en":"Jul 26 – Aug 6, 2026","zh":"2026 年 7 月 26 日 – 8 月 6 日"},"cities":[{"id":"gz","name":{"en":"Guangzhou","zh":"广州"},"dateRange":"Jul 26 – 29","hotel":{"name":{"en":"Riverside Hotel","zh":"江畔酒店"},"address":{"text":"88 Riverside Rd  江滨路 88 号","mapUrl":"https://maps.apple.com/?q=Riverside%20Hotel%20Guangzhou"}},"mustEats":[{"name":{"en":"Morning Dim Sum","zh":"早茶点心"},"note":{"en":"Shrimp dumplings & buns","zh":"虾饺与包点"}},{"name":{"en":"Wonton Noodles","zh":"云吞面"},"note":{"en":"Springy egg noodles","zh":"弹牙鸡蛋面"}},{"name":{"en":"Roast Goose","zh":"烧鹅"},"note":{"en":"Crispy skin classic","zh":"脆皮经典"}},{"name":{"en":"Rice Noodle Rolls","zh":"肠粉"},"note":{"en":"Silky steamed rolls","zh":"滑嫩蒸卷"}},{"name":{"en":"Double-skin Milk","zh":"双皮奶"},"note":{"en":"Warm milk custard","zh":"温热奶羹"}},{"name":{"en":"Char Siu","zh":"叉烧"},"note":{"en":"Honey-glazed pork","zh":"蜜汁叉烧"}}],"days":[{"date":"Jul 26","dayLabel":"Sat","title":{"en":"Arrival & Old Town","zh":"抵达与老城"},"items":[{"id":"x1","time":"14:00","type":"transit","name":{"en":"Hotel Check-in","zh":"酒店入住"},"neighborhood":{"en":"Riverside","zh":"江畔"},"address":{"text":"Riverside Rd  江滨路","mapUrl":"https://maps.apple.com/?q=Hotel%20Check-in%20Riverside%20Rd"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x2","time":"16:30","type":"sight","name":{"en":"Old Town Stroll","zh":"老城漫步"},"neighborhood":{"en":"Old Town","zh":"老城区"},"address":{"text":"Heritage Lane  老街","mapUrl":"https://maps.apple.com/?q=Old%20Town%20Stroll%20Heritage%20Lane"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x3","time":"19:00","type":"meal","name":{"en":"Welcome Dinner","zh":"接风晚餐"},"neighborhood":{"en":"Old Town","zh":"老城区"},"address":{"text":"12 Food St  美食街 12 号","mapUrl":"https://maps.apple.com/?q=Welcome%20Dinner%2012%20Food%20St"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]}]},{"date":"Jul 27","dayLabel":"Sun","title":{"en":"Riverside & Markets","zh":"江畔与市集"},"items":[{"id":"x4","time":"09:00","type":"meal","name":{"en":"Morning Tea","zh":"早茶"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"3 Teahouse Rd  茶楼路 3 号","mapUrl":"https://maps.apple.com/?q=Morning%20Tea%203%20Teahouse%20Rd"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x5","time":"11:00","type":"activity","name":{"en":"Local Market","zh":"本地市集"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"Market Sq  市集广场","mapUrl":"https://maps.apple.com/?q=Local%20Market%20Market%20Sq"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x6","time":"15:00","type":"sight","name":{"en":"Canton Tower Area","zh":"广州塔周边"},"neighborhood":{"en":"Riverside","zh":"江畔"},"address":{"text":"Tower Plaza  塔前广场","mapUrl":"https://maps.apple.com/?q=Canton%20Tower%20Area%20Tower%20Plaza"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x7","time":"20:00","type":"activity","name":{"en":"River Night Cruise","zh":"珠江夜游"},"neighborhood":{"en":"Riverside","zh":"江畔"},"address":{"text":"Ferry Pier  渡轮码头","mapUrl":"https://maps.apple.com/?q=River%20Night%20Cruise%20Ferry%20Pier"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Jul 28","dayLabel":"Mon","title":{"en":"Temples & Tea","zh":"寺庙与茶"},"items":[{"id":"x8","time":"09:30","type":"sight","name":{"en":"Historic Temple","zh":"历史寺庙"},"neighborhood":{"en":"West District","zh":"西区"},"address":{"text":"Temple Rd  寺庙路","mapUrl":"https://maps.apple.com/?q=Historic%20Temple%20Temple%20Rd"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x9","time":"12:30","type":"meal","name":{"en":"Dim Sum Lunch","zh":"点心午餐"},"neighborhood":{"en":"West District","zh":"西区"},"address":{"text":"9 Garden Rd  花园路 9 号","mapUrl":"https://maps.apple.com/?q=Dim%20Sum%20Lunch%209%20Garden%20Rd"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x10","time":"16:00","type":"activity","name":{"en":"Art District","zh":"艺术区"},"neighborhood":{"en":"North","zh":"北区"},"address":{"text":"Creative Park  创意园","mapUrl":"https://maps.apple.com/?q=Art%20District%20Creative%20Park"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Jul 29","dayLabel":"Tue","title":{"en":"Departure to Shanghai","zh":"前往上海"},"items":[{"id":"x11","time":"09:00","type":"meal","name":{"en":"Farewell Breakfast","zh":"告别早餐"},"neighborhood":{"en":"Riverside","zh":"江畔"},"address":{"text":"Hotel Cafe  酒店咖啡厅","mapUrl":"https://maps.apple.com/?q=Farewell%20Breakfast%20Hotel%20Cafe"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x12","time":"12:00","type":"transit","name":{"en":"High-speed Rail","zh":"高铁"},"neighborhood":{"en":"Station","zh":"车站"},"address":{"text":"South Station  南站","mapUrl":"https://maps.apple.com/?q=High-speed%20Rail%20South%20Station"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]}]},{"id":"sh","name":{"en":"Shanghai","zh":"上海"},"dateRange":"Jul 29 – Aug 2","hotel":{"name":{"en":"The Bund Hotel","zh":"外滩酒店"},"address":{"text":"1 Bund Ave  外滩大道 1 号","mapUrl":"https://maps.apple.com/?q=The%20Bund%20Hotel%20Shanghai"}},"mustEats":[{"name":{"en":"Xiaolongbao","zh":"小笼包"},"note":{"en":"Soup dumplings","zh":"汤汁小笼"}},{"name":{"en":"Pan-fried Buns","zh":"生煎包"},"note":{"en":"Crispy bottoms","zh":"脆底多汁"}},{"name":{"en":"Red-braised Pork","zh":"红烧肉"},"note":{"en":"Sweet & savory","zh":"浓油赤酱"}},{"name":{"en":"Scallion Oil Noodles","zh":"葱油拌面"},"note":{"en":"Simple & fragrant","zh":"香气扑鼻"}},{"name":{"en":"Hairy Crab","zh":"大闸蟹"},"note":{"en":"Seasonal treat","zh":"应季美味"}},{"name":{"en":"Shanghai Wontons","zh":"上海馄饨"},"note":{"en":"Light & comforting","zh":"清淡暖胃"}}],"days":[{"date":"Jul 29","dayLabel":"Tue","title":{"en":"Arrival & The Bund","zh":"抵达与外滩"},"items":[{"id":"x13","time":"16:00","type":"transit","name":{"en":"Hotel Check-in","zh":"酒店入住"},"neighborhood":{"en":"The Bund","zh":"外滩"},"address":{"text":"Bund Ave  外滩大道","mapUrl":"https://maps.apple.com/?q=Hotel%20Check-in%20Bund%20Ave"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x14","time":"18:30","type":"sight","name":{"en":"Bund Waterfront","zh":"外滩滨江"},"neighborhood":{"en":"The Bund","zh":"外滩"},"address":{"text":"Riverfront  滨江大道","mapUrl":"https://maps.apple.com/?q=Bund%20Waterfront%20Riverfront"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x15","time":"20:00","type":"meal","name":{"en":"Riverside Dinner","zh":"滨江晚餐"},"neighborhood":{"en":"The Bund","zh":"外滩"},"address":{"text":"5 Bund Ave  外滩大道 5 号","mapUrl":"https://maps.apple.com/?q=Riverside%20Dinner%205%20Bund%20Ave"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]}]},{"date":"Jul 30","dayLabel":"Wed","title":{"en":"Old City & Gardens","zh":"老城与园林"},"items":[{"id":"x16","time":"09:30","type":"sight","name":{"en":"Classical Garden","zh":"古典园林"},"neighborhood":{"en":"Old City","zh":"老城厢"},"address":{"text":"Garden Rd  豫园路","mapUrl":"https://maps.apple.com/?q=Classical%20Garden%20Garden%20Rd"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x17","time":"12:00","type":"meal","name":{"en":"Soup Dumpling Lunch","zh":"小笼午餐"},"neighborhood":{"en":"Old City","zh":"老城厢"},"address":{"text":"Bridge St  九曲桥","mapUrl":"https://maps.apple.com/?q=Soup%20Dumpling%20Lunch%20Bridge%20St"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x18","time":"15:00","type":"activity","name":{"en":"Bazaar Shopping","zh":"老街购物"},"neighborhood":{"en":"Old City","zh":"老城厢"},"address":{"text":"Market Alley  商业街","mapUrl":"https://maps.apple.com/?q=Bazaar%20Shopping%20Market%20Alley"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Jul 31","dayLabel":"Thu","title":{"en":"Modern Shanghai","zh":"现代上海"},"items":[{"id":"x19","time":"10:00","type":"sight","name":{"en":"Skyline Observation","zh":"天际观光"},"neighborhood":{"en":"Pudong","zh":"浦东"},"address":{"text":"Tower Deck  观光层","mapUrl":"https://maps.apple.com/?q=Skyline%20Observation%20Tower%20Deck"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x20","time":"13:00","type":"meal","name":{"en":"Rooftop Lunch","zh":"天台午餐"},"neighborhood":{"en":"Pudong","zh":"浦东"},"address":{"text":"88F  88 层","mapUrl":"https://maps.apple.com/?q=Rooftop%20Lunch%2088F"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x21","time":"16:00","type":"activity","name":{"en":"Riverside Art Museum","zh":"滨江美术馆"},"neighborhood":{"en":"West Bund","zh":"西岸"},"address":{"text":"Art Ave  龙腾大道","mapUrl":"https://maps.apple.com/?q=Riverside%20Art%20Museum%20Art%20Ave"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Aug 1","dayLabel":"Fri","title":{"en":"Lanes & Cafes","zh":"弄堂与咖啡"},"items":[{"id":"x22","time":"10:00","type":"activity","name":{"en":"Plane-tree Lanes","zh":"梧桐弄堂"},"neighborhood":{"en":"Former Concession","zh":"前租界"},"address":{"text":"Leafy St  法桐街","mapUrl":"https://maps.apple.com/?q=Plane-tree%20Lanes%20Leafy%20St"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x23","time":"12:30","type":"meal","name":{"en":"Lane House Cafe","zh":"老洋房咖啡"},"neighborhood":{"en":"Former Concession","zh":"前租界"},"address":{"text":"Cafe Lane  咖啡弄","mapUrl":"https://maps.apple.com/?q=Lane%20House%20Cafe%20Cafe%20Lane"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x24","time":"19:30","type":"meal","name":{"en":"Farewell Feast","zh":"告别晚宴"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"Grand Hall  宴会厅","mapUrl":"https://maps.apple.com/?q=Farewell%20Feast%20Grand%20Hall"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]}]},{"date":"Aug 2","dayLabel":"Sat","title":{"en":"Departure to Beijing","zh":"前往北京"},"items":[{"id":"x25","time":"10:00","type":"meal","name":{"en":"Quick Breakfast","zh":"简单早餐"},"neighborhood":{"en":"The Bund","zh":"外滩"},"address":{"text":"Hotel Cafe  酒店咖啡厅","mapUrl":"https://maps.apple.com/?q=Quick%20Breakfast%20Hotel%20Cafe"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x26","time":"13:00","type":"transit","name":{"en":"High-speed Rail","zh":"高铁"},"neighborhood":{"en":"Station","zh":"车站"},"address":{"text":"Hongqiao  虹桥","mapUrl":"https://maps.apple.com/?q=High-speed%20Rail%20Hongqiao"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]}]}]},{"id":"bj","name":{"en":"Beijing","zh":"北京"},"dateRange":"Aug 2 – 6","hotel":{"name":{"en":"Courtyard Residence","zh":"四合院居"},"address":{"text":"6 Hutong Ln  胡同巷 6 号","mapUrl":"https://maps.apple.com/?q=Courtyard%20Residence%20Beijing"}},"mustEats":[{"name":{"en":"Peking Duck","zh":"北京烤鸭"},"note":{"en":"Crisp & carved tableside","zh":"脆皮现片"}},{"name":{"en":"Zhajiangmian","zh":"炸酱面"},"note":{"en":"Savory bean-paste noodles","zh":"酱香拌面"}},{"name":{"en":"Jianbing","zh":"煎饼"},"note":{"en":"Breakfast crepe","zh":"街头早餐"}},{"name":{"en":"Copper-pot Hot Pot","zh":"铜锅涮肉"},"note":{"en":"Lamb & sesame sauce","zh":"涮羊配麻酱"}},{"name":{"en":"Douzhi","zh":"豆汁"},"note":{"en":"For the adventurous","zh":"老北京风味"}},{"name":{"en":"Candied Hawthorn","zh":"冰糖葫芦"},"note":{"en":"Sweet-tart skewer","zh":"酸甜串子"}}],"days":[{"date":"Aug 2","dayLabel":"Sat","title":{"en":"Arrival & Hutongs","zh":"抵达与胡同"},"items":[{"id":"x27","time":"17:00","type":"transit","name":{"en":"Hotel Check-in","zh":"酒店入住"},"neighborhood":{"en":"Hutong","zh":"胡同"},"address":{"text":"Hutong Ln  胡同巷","mapUrl":"https://maps.apple.com/?q=Hotel%20Check-in%20Hutong%20Ln"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x28","time":"18:30","type":"activity","name":{"en":"Hutong Walk","zh":"胡同漫步"},"neighborhood":{"en":"Hutong","zh":"胡同"},"address":{"text":"Bell Tower Ln  钟楼巷","mapUrl":"https://maps.apple.com/?q=Hutong%20Walk%20Bell%20Tower%20Ln"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x29","time":"20:00","type":"meal","name":{"en":"Peking Duck Dinner","zh":"烤鸭晚餐"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"2 Duck St  烤鸭街 2 号","mapUrl":"https://maps.apple.com/?q=Peking%20Duck%20Dinner%202%20Duck%20St"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]}]},{"date":"Aug 3","dayLabel":"Sun","title":{"en":"Imperial City","zh":"皇城"},"items":[{"id":"x30","time":"08:30","type":"sight","name":{"en":"Grand Square","zh":"中央广场"},"neighborhood":{"en":"City Center","zh":"市中心"},"address":{"text":"Central Sq  中央广场","mapUrl":"https://maps.apple.com/?q=Grand%20Square%20Central%20Sq"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x31","time":"10:00","type":"sight","name":{"en":"Imperial Palace","zh":"故宫"},"neighborhood":{"en":"City Center","zh":"市中心"},"address":{"text":"Palace Gate  午门","mapUrl":"https://maps.apple.com/?q=Imperial%20Palace%20Palace%20Gate"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x32","time":"14:00","type":"meal","name":{"en":"Noodle Lunch","zh":"面食午餐"},"neighborhood":{"en":"City Center","zh":"市中心"},"address":{"text":"Old Noodle Rd  老面路","mapUrl":"https://maps.apple.com/?q=Noodle%20Lunch%20Old%20Noodle%20Rd"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x33","time":"16:00","type":"sight","name":{"en":"Hilltop Park","zh":"景山公园"},"neighborhood":{"en":"City Center","zh":"市中心"},"address":{"text":"Park Gate  公园门","mapUrl":"https://maps.apple.com/?q=Hilltop%20Park%20Park%20Gate"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Aug 4","dayLabel":"Mon","title":{"en":"The Great Wall","zh":"长城"},"items":[{"id":"x34","time":"08:00","type":"transit","name":{"en":"Drive to the Wall","zh":"前往长城"},"neighborhood":{"en":"Outskirts","zh":"郊区"},"address":{"text":"Mountain Rd  山路","mapUrl":"https://maps.apple.com/?q=Drive%20to%20the%20Wall%20Mountain%20Rd"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]},{"id":"x35","time":"10:00","type":"sight","name":{"en":"Great Wall Hike","zh":"长城徒步"},"neighborhood":{"en":"Outskirts","zh":"郊区"},"address":{"text":"Wall Gate  长城入口","mapUrl":"https://maps.apple.com/?q=Great%20Wall%20Hike%20Wall%20Gate"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x36","time":"14:00","type":"meal","name":{"en":"Countryside Lunch","zh":"乡间午餐"},"neighborhood":{"en":"Outskirts","zh":"郊区"},"address":{"text":"Village Rd  村路","mapUrl":"https://maps.apple.com/?q=Countryside%20Lunch%20Village%20Rd"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]}]},{"date":"Aug 5","dayLabel":"Tue","title":{"en":"Temples & Markets","zh":"寺庙与市集"},"items":[{"id":"x37","time":"09:30","type":"sight","name":{"en":"Temple of Prayer","zh":"祈年寺庙"},"neighborhood":{"en":"South","zh":"南城"},"address":{"text":"Temple Park  天坛公园","mapUrl":"https://maps.apple.com/?q=Temple%20of%20Prayer%20Temple%20Park"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x38","time":"12:30","type":"meal","name":{"en":"Hot Pot Lunch","zh":"涮肉午餐"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"Copper Ln  铜锅巷","mapUrl":"https://maps.apple.com/?q=Hot%20Pot%20Lunch%20Copper%20Ln"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"restaurant","name":{"en":"Street Food Stall","zh":"街头小吃"},"distance":"120 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Street%20Food%20Stall"},"note":{"en":"Cash only","zh":"仅收现金"}},{"type":"activity","name":{"en":"Craft Workshop","zh":"手工工坊"},"distance":"400 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Craft%20Workshop"},"note":{"en":"Drop-in classes","zh":"可现场体验"}},{"type":"sight","name":{"en":"View Terrace","zh":"观景露台"},"distance":"350 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=View%20Terrace"},"note":{"en":"Sunset views","zh":"日落美景"}}]},{"id":"x39","time":"18:00","type":"activity","name":{"en":"Night Market","zh":"夜市"},"neighborhood":{"en":"Downtown","zh":"市中心"},"address":{"text":"Snack St  小吃街","mapUrl":"https://maps.apple.com/?q=Night%20Market%20Snack%20St"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]},{"date":"Aug 6","dayLabel":"Wed","title":{"en":"Departure","zh":"返程"},"items":[{"id":"x40","time":"09:00","type":"meal","name":{"en":"Last Jianbing","zh":"最后的煎饼"},"neighborhood":{"en":"Hutong","zh":"胡同"},"address":{"text":"Corner Stall  街角摊","mapUrl":"https://maps.apple.com/?q=Last%20Jianbing%20Corner%20Stall"},"bookingRequired":false,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Hidden Garden","zh":"隐秘花园"},"distance":"250 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Hidden%20Garden"},"note":{"en":"Quiet courtyard","zh":"宁静庭院"}},{"type":"restaurant","name":{"en":"Tea & Dessert House","zh":"茶点屋"},"distance":"180 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Tea%20%26%20Dessert%20House"},"note":{"en":"Try the sweet soup","zh":"试试糖水"}}]},{"id":"x41","time":"12:00","type":"transit","name":{"en":"Airport Transfer","zh":"前往机场"},"neighborhood":{"en":"Airport","zh":"机场"},"address":{"text":"Terminal 3  T3 航站楼","mapUrl":"https://maps.apple.com/?q=Airport%20Transfer%20Terminal%203"},"bookingRequired":true,"desc":{"en":"A short placeholder description of this stop goes here — swap in your real notes later.","zh":"这里是该行程的占位描述，稍后可替换为你的真实备注。"},"nearby":[{"type":"sight","name":{"en":"Old Clock Tower","zh":"老钟楼"},"distance":"150 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Old%20Clock%20Tower"},"note":{"en":"Great photo spot","zh":"绝佳拍照点"}},{"type":"restaurant","name":{"en":"Corner Noodle Shop","zh":"转角面店"},"distance":"200 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Corner%20Noodle%20Shop"},"note":{"en":"Quick local bite","zh":"地道小吃"}},{"type":"activity","name":{"en":"Riverside Walk","zh":"沿江步道"},"distance":"300 m","address":{"text":"Nearby address 附近地址","mapUrl":"https://maps.apple.com/?q=Riverside%20Walk"},"note":{"en":"Easy 20-min stroll","zh":"轻松漫步 20 分钟"}}]}]}]}]};const I18N={"tripTitle":{"en":"Family China Trip","zh":"家庭中国之旅"},"subtitle":{"en":"3 cities · 12 days","zh":"3 座城市 · 12 天"},"schedule":{"en":"Schedule","zh":"行程"},"hotel":{"en":"Hotel","zh":"住宿"},"address":{"en":"Address","zh":"地址"},"openMaps":{"en":"Open in Maps","zh":"在地图中打开"},"booking":{"en":"Booking","zh":"需预订"},"bookingRequired":{"en":"Booking required","zh":"需提前预订"},"noBooking":{"en":"Walk-in · no booking","zh":"无需预订"},"nearby":{"en":"Nearby","zh":"附近"},"nearbyHint":{"en":"Sights, food & things to do around here","zh":"周边的景点、美食与活动"},"mustEatTitle":{"en":"Taste of","zh":"风味"},"mustEat":{"en":"Must-eat","zh":"必吃"},"overview":{"en":"Overview","zh":"概览"},"about":{"en":"About this stop","zh":"关于此行程"},"type_activity":{"en":"Activity","zh":"活动"},"type_meal":{"en":"Food","zh":"美食"},"type_sight":{"en":"Sight","zh":"景点"},"type_transit":{"en":"Transit","zh":"交通"},"cat_sight":{"en":"Sight","zh":"景点"},"cat_restaurant":{"en":"Food","zh":"美食"},"cat_activity":{"en":"Activity","zh":"活动"},"close":{"en":"Close","zh":"关闭"},"today":{"en":"Days","zh":"每日行程"}};
+
+const state = { lang: 'en', city: 0, detail: null };
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function t(k){ const o = I18N[k]; return o ? o[state.lang] : k; }
+// bilingual name — EN mode shows "English 中文", 中文 mode shows Chinese only
+function nm(o){
+  if(!o) return '';
+  const en = esc(o.en||''), zh = esc(o.zh||'');
+  if(state.lang === 'zh') return zh || en;
+  if(zh && zh !== en) return en + '<span class="zh"> ' + zh + '</span>';
+  return en;
+}
+function nmText(o){ if(!o) return ''; return state.lang === 'zh' ? (o.zh||o.en||'') : (o.en||o.zh||''); }
+function tp(ty){ return t('type_'+ty); }
+function cat(ty){ return t('cat_'+ty); }
+
+const ICONS = {
+  activity: '<path d="M12 3l1.9 4.4L18 9l-4.1 1.6L12 15l-1.9-4.4L6 9l4.1-1.6L12 3Z"/>',
+  meal: '<path d="M6 3v5a2 2 0 0 0 4 0V3"/><path d="M8 8v13"/><path d="M17 3c-1.6 1-2.2 3-2.2 6s.2 4 2.2 4"/><path d="M17 3v18"/>',
+  sight: '<path d="M4 21h16"/><path d="M5.5 21v-8.5M9.5 21v-8.5M14.5 21v-8.5M18.5 21v-8.5"/><path d="M4 12.5h16L12 6 4 12.5Z"/>',
+  transit: '<rect x="6" y="3" width="12" height="13" rx="2.5"/><path d="M6 11h12"/><path d="M9.5 20l-2 2M14.5 20l2 2"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/>',
+  pin: '<path d="M12 21s-6.5-5.2-6.5-10.5A6.5 6.5 0 0 1 18.5 10.5C18.5 15.8 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5l3.2 1.9"/>',
+  cal: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  chev: '<path d="M9 5.5l6.5 6.5L9 18.5"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+  walk: '<circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.5-5-2-2 1-5 3 2 2 1M9 21l2-6"/>',
+};
+function icon(name, cls){ return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[name]||'')+'</svg>'; }
+
+// A hyperlinked address that opens the maps URL in a new tab.
+function addrLink(a, cls){
+  if(!a) return '';
+  return '<a class="addr '+(cls||'')+'" href="'+esc(a.mapUrl)+'" target="_blank" rel="noopener">'
+    + icon('pin') + '<span>' + esc(a.text) + '</span></a>';
+}
+
+const city = () => TRIP.cities[state.city];
+
+const app = document.getElementById('app');
+const backdrop = document.getElementById('backdrop');
+const sheet = document.getElementById('sheet');
+let itemMap = {};
+
+function typeGrad(ty){
+  return {activity:'linear-gradient(135deg,#7b79ff,#5e5ce6)',meal:'linear-gradient(135deg,#ffb340,#ff9500)',
+    sight:'linear-gradient(135deg,#5ee08a,#34c759)',transit:'linear-gradient(135deg,#5ab0ff,#0a84ff)'}[ty];
+}
+function eatGrad(i){
+  const g=['linear-gradient(135deg,#ff8a65,#ff5252)','linear-gradient(135deg,#ffb74d,#ff7043)',
+    'linear-gradient(135deg,#4db6ac,#00897b)','linear-gradient(135deg,#7986cb,#3f51b5)',
+    'linear-gradient(135deg,#f06292,#c2185b)','linear-gradient(135deg,#9ccc65,#558b2f)'];
+  return g[i%g.length];
+}
+
+function renderHeader(){
+  document.querySelector('.tb-title h1').innerHTML = nm(TRIP.title);
+  document.querySelector('.tb-title p').textContent = t('subtitle');
+  const ls = document.getElementById('lang-seg');
+  ls.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.lang===state.lang));
+  const cs = document.getElementById('city-seg');
+  cs.innerHTML = TRIP.cities.map((c,i)=>
+    '<button data-city="'+i+'" class="'+(i===state.city?'on':'')+'">'+nmText(c.name)+
+    '<span class="cs-date">'+esc(c.dateRange)+'</span></button>').join('');
+}
+
+function renderMain(){
+  const c = city();
+  itemMap = {};
+  let h = '';
+  // hotel
+  h += '<div class="grp-label">'+t('hotel')+'</div>';
+  h += '<div class="hotel"><div class="h-ic">'+icon('pin')+'</div><div class="h-main">'
+    + '<div class="h-name">'+nm(c.hotel.name)+'</div>'
+    + '<div class="h-dates">'+esc(c.dateRange)+'</div>'
+    + addrLink(c.hotel.address) + '</div></div>';
+  // must eat
+  h += '<div class="grp-label">'+t('mustEatTitle')+' '+nmText(c.name)+'</div>';
+  h += '<div class="eat-scroll">'+ c.mustEats.map((m,i)=>
+    '<div class="eat"><div class="eat-img" style="background:'+eatGrad(i)+'">'+icon('meal')+'</div>'
+    +'<div class="eat-b"><div class="eat-n">'+nm(m.name)+'</div><div class="eat-note">'+nm(m.note)+'</div></div></div>'
+  ).join('') + '</div>';
+  // days
+  c.days.forEach((d,di)=>{
+    h += '<div class="day-hd"><span class="d-num">'+(di+1)+'</span>'
+      + '<span class="d-title">'+nm(d.title)+'</span>'
+      + '<span class="d-date">'+esc(d.date)+' · '+esc(d.dayLabel)+'</span></div>';
+    h += '<div class="list">' + d.items.map(it=>{
+      itemMap[it.id]=it;
+      const book = it.bookingRequired ? '<span class="pill book">'+icon('cal')+t('booking')+'</span>' : '';
+      return '<button class="row" data-item="'+it.id+'">'
+        + '<span class="time">'+esc(it.time)+'</span>'
+        + '<span class="rc-ic type-'+it.type+'">'+icon(it.type)+'</span>'
+        + '<span class="r-main"><span class="r-name">'+nm(it.name)+'</span>'
+        + '<span class="r-sub">'+nm(it.neighborhood)+' · '+tp(it.type)+'</span>'
+        + (book?'<span class="r-badges">'+book+'</span>':'')
+        + '</span><span class="chev">'+icon('chev')+'</span></button>';
+    }).join('') + '</div>';
+  });
+  document.getElementById('main').innerHTML = h;
+}
+
+function openDetail(id){
+  const it = itemMap[id]; if(!it) return;
+  state.detail = id;
+  const book = it.bookingRequired
+    ? '<span class="pill book">'+icon('cal')+t('bookingRequired')+'</span>'
+    : '<span class="pill walk">'+t('noBooking')+'</span>';
+  let near = it.nearby.map(n=>
+    '<div class="near"><span class="n-ic type-'+n.type+'">'+icon(n.type==='restaurant'?'meal':n.type)+'</span>'
+    +'<span class="n-main"><span class="n-name">'+nm(n.name)+'</span>'
+    +'<span class="n-note">'+cat(n.type)+' · '+nm(n.note)+'</span></span>'
+    +'<span class="n-dist">'+esc(n.distance)+'</span></div>').join('');
+  document.getElementById('sheet-body').innerHTML =
+    '<div class="sheet-scroll">'
+    + '<div class="sheet-hero" style="background:'+typeGrad(it.type)+'">'
+      + '<span class="h-big">'+icon(it.type)+'</span>'
+      + '<span class="h-type">'+icon(it.type)+tp(it.type)+'</span>'
+      + '<h2>'+nm(it.name)+'</h2></div>'
+    + '<div class="sheet-body"><div class="d-badges"><span class="pill time">'+icon('clock')+esc(it.time)+'</span>'+book+'</div>'
+      + '<div class="card-block"><div class="cb-label">'+t('about')+'</div>'
+        + '<p class="desc">'+nm(it.desc)+'</p>'
+        + addrLink(it.address) + '</div>'
+      + '<div class="near-title">'+t('nearby')+'</div>'
+      + '<div class="near-hint">'+t('nearbyHint')+'</div>'
+      + '<div class="card-block" style="padding:2px 0">'+near+'</div>'
+      + '</div>'
+    + '<div class="sheet-foot"><button class="close-btn" id="sheet-close">'+t('close')+'</button></div>'
+    + '</div>';
+  backdrop.classList.add('open');
+  sheet.classList.add('open');
+  sheet.style.transform='';
+}
+function closeDetail(){
+  state.detail=null;
+  sheet.classList.remove('open');
+  backdrop.classList.remove('open');
+}
+
+function render(){ renderHeader(); renderMain(); }
+
+// events
+document.addEventListener('click', e=>{
+  const lang = e.target.closest('[data-lang]');
+  if(lang){ state.lang=lang.dataset.lang; document.documentElement.lang = state.lang==='zh'?'zh':'en'; render(); if(state.detail) openDetail(state.detail); return; }
+  const cb = e.target.closest('[data-city]');
+  if(cb){ state.city=+cb.dataset.city; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const row = e.target.closest('[data-item]');
+  if(row){ openDetail(row.dataset.item); return; }
+  if(e.target.id==='sheet-close' || e.target===backdrop){ closeDetail(); return; }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && state.detail) closeDetail(); });
+
+// drag-to-dismiss on grabber
+(function(){
+  const grab = document.getElementById('grabber');
+  let sy=0, dy=0, drag=false;
+  grab.addEventListener('pointerdown', e=>{ drag=true; sy=e.clientY; sheet.style.transition='none'; grab.setPointerCapture(e.pointerId); });
+  grab.addEventListener('pointermove', e=>{ if(!drag) return; dy=Math.max(0,e.clientY-sy); sheet.style.transform='translateY('+dy+'px)'; });
+  grab.addEventListener('pointerup', ()=>{ if(!drag) return; drag=false; sheet.style.transition=''; if(dy>110){ closeDetail(); } sheet.style.transform=''; dy=0; });
+})();
+
+render();
+</script>
+</body>
+</html>
